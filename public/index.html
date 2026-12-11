@@ -14,6 +14,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/icons.css">
 <link rel="stylesheet" href="/css/style.css">
+<script>
+(function(){try{var t=localStorage.getItem('ds_theme'); if(!t){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';} document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+</script>
 </head>
 <body>
 <a class="skip-link" href="#main" data-i18n="a11y.skip">Skip to content</a>
@@ -25,6 +28,9 @@
     </a>
     <div class="nav-right">
       <span class="mode-pill" id="mode-pill" title="Mode"><span class="dot" id="mode-dot"></span><span id="mode-label">Online</span></span>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle theme" title="Toggle theme">
+        <span class="icon i-moon" id="theme-icon" aria-hidden="true"></span>
+      </button>
       <label class="lang-switch">
         <span class="icon i-globe" aria-hidden="true"></span>
         <select id="lang-select" aria-label="Language">
