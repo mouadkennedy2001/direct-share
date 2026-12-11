@@ -1,0 +1,160 @@
+{
+  "meta": {
+    "lang": "en",
+    "dir": "ltr",
+    "title": "Direct Share - AirDrop Style P2P File Sharing",
+    "description": "Share files directly between devices over WebRTC. Works offline on LAN and online over HTTPS."
+  },
+  "a11y": {
+    "skip": "Skip to content",
+    "mainNav": "Main navigation",
+    "langLabel": "Language",
+    "toggleNav": "Open menu",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "pasteCode": "Paste room code"
+  },
+  "brand": "Direct Share",
+  "nav": {
+    "app": "App",
+    "security": "Security",
+    "features": "Features",
+    "how": "How it works",
+    "dev": "Developer",
+    "cta": "Get started",
+    "language": "Language"
+  },
+  "hero": {
+    "badge": "P2P • LAN & Online • End-to-End",
+    "title": "Share files.<br>Like AirDrop.",
+    "lead": "Send files directly between devices. No cloud, no upload, no limits on your network. Works offline on LAN or online over HTTPS.",
+    "ctaCreate": "Get started",
+    "ctaHow": "How it works",
+    "note": "Encrypted by default (DTLS + optional AES-256). Files never touch the server.",
+    "panelTitle": "Live transfer",
+    "panelSub": "Device → Device directly",
+    "deviceYou": "You",
+    "devicePeer": "Other device",
+    "chipEncrypted": "end-to-end encrypted",
+    "chipP2p": "bytes via server",
+    "trust1": "Encrypted",
+    "trust2": "No storage",
+    "trust3": "No limits"
+  },
+  "mode": {
+    "lan": "LAN",
+    "online": "Online"
+  },
+  "tab": {
+    "nearby": "Nearby",
+    "link": "Link / Online"
+  },
+  "nearby": {
+    "namePh": "Your device name",
+    "save": "Save",
+    "hint": "Visible to devices on the same network. Pick a file, then tap a device.",
+    "pick": "Choose files",
+    "refresh": "Refresh",
+    "lanTip": "On same Wi-Fi? Open this on the other device:",
+    "devices": "Nearby devices",
+    "looking": "Looking for nearby devices...",
+    "lookingHint": "Make sure the other device is on this page and on the same network.",
+    "wantsToSend": "wants to send you files",
+    "accept": "Accept",
+    "decline": "Decline",
+    "waitingAccept": "Waiting for the other device to accept...",
+    "declinedMsg": "The other device declined the transfer.",
+    "someone": "Someone"
+  },
+  "create": {
+    "title": "Create a room",
+    "password": "Room password",
+    "optional": "(optional)",
+    "passwordPh": "Leave empty to auto-generate",
+    "encrypt": "Extra AES-256 encryption (E2E)",
+    "burn": "Burn after download",
+    "btn": "Create room",
+    "hint": "Share the link and key with the other device."
+  },
+  "join": {
+    "title": "Join a room",
+    "code": "Room code or link",
+    "codePh": "Paste room code or link",
+    "password": "Password",
+    "optional": "(if set)",
+    "burn": "Burn after download",
+    "btn": "Join"
+  },
+  "room": {
+    "waiting": "Waiting for peer...",
+    "copy": "Copy link",
+    "copied": "Copied!",
+    "leave": "Leave",
+    "copyPrompt": "Copy:",
+    "secretLabel": "Share this key with the other device:",
+    "secretCopy": "Copy key",
+    "secretCopied": "Copied!"
+  },
+  "status": {
+    "connected": "Connected",
+    "disconnected": "Disconnected",
+    "channelOpen": "Direct channel open — ready to send",
+    "channelClosed": "Channel closed",
+    "peerLeft": "Peer left",
+    "connecting": "Connecting..."
+  },
+  "drop": {
+    "title": "Drop files here",
+    "hint": "or click to browse • files go directly device-to-device"
+  },
+  "file": {
+    "waitingAccept": "Waiting for receiver to accept...",
+    "sending": "Sending...",
+    "receiving": "Receiving...",
+    "done": "Sent",
+    "doneBurn": "Sent (will burn after download)",
+    "download": "Download",
+    "pause": "Pause",
+    "resume": "Resume",
+    "cancel": "Cancel",
+    "cancelled": "Cancelled",
+    "cancelledByPeer": "Cancelled by peer",
+    "completeReceive": "Received — ready to download",
+    "burned": "Burned after download",
+    "rejected": "Rejected:",
+    "tooBig": "File is too large",
+    "seconds": "s",
+    "minutes": "m",
+    "remaining": "remaining",
+    "badChunk": "Bad chunk"
+  },
+  "errors": {
+    "invalidCode": "Invalid room code",
+    "serverBusy": "Server busy, try again",
+    "rateLimited": "Too many requests, wait a moment",
+    "notFound": "Room not found",
+    "wrongPassword": "Wrong password",
+    "full": "Room is full",
+    "tooManyAttempts": "Too many attempts, try later",
+    "alreadyInRoom": "Already in a room",
+    "rejectInvalid": "Invalid file metadata",
+    "rejectEncrypted": "Encrypted but no key",
+    "rejectBusy": "Another transfer is in progress",
+    "rejectDecrypt": "Decryption failed (wrong key?)",
+    "rejectSize": "File size mismatch"
+  },
+  "trust": {
+    "e2e": "End-to-end encrypted",
+    "lan": "Works offline on LAN",
+    "online": "Online over HTTPS",
+    "nostore": "No file storage"
+  },
+  "how": {
+    "eyebrow": "How it works",
+    "heading": "Two modes. One simple experience.",
+    "lanTitle": "Offline LAN (Nearby)",
+    "lanBody": "Run the app on your network. Devices on the same Wi-Fi see each other automatically. Pick a device, drop files, accept. No internet needed.",
+    "onlineTitle": "Online (HTTPS)",
+    "onlineBody": "Host it on HTTPS and share a secure link/room code. The server only relays signaling; your files travel directly peer-to-peer."
+  }
+}

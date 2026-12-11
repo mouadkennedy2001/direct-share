@@ -1,0 +1,22 @@
+[package]
+name = "direct-share"
+version = "2.0.0"
+description = "Direct Share - AirDrop-style P2P file sharing (LAN offline + Online HTTPS)"
+authors = ["mouadkennedy2001"]
+edition = "2021"
+
+[lib]
+name = "direct_share_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-shell = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["process", "rt-multi-thread", "macros", "time"] }
+local-ip-address = "0.6"
+open = "5"

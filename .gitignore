@@ -1,0 +1,8 @@
+node_modules/
+.env
+*.log
+.DS_Store
+.certs/
+src-tauri/target/
+tmp/
+_tmp_*

@@ -1,0 +1,23 @@
+{
+  "name": "p2p-file-share",
+  "version": "2.0.0",
+  "description": "Direct Share - AirDrop-style P2P file sharing (LAN offline + Online HTTPS)",
+  "main": "server/index.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node server/index.js",
+    "lan": "node server/index.js",
+    "start:https": "node server/https.js",
+    "icons": "node scripts/build-icons.js",
+    "test": "node test/signaling.test.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "socket.io": "^4.7.5",
+    "socket.io-client": "^4.7.5"
+  }
+}

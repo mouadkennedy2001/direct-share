@@ -1,0 +1,12 @@
+{
+  "name": "Direct Share",
+  "short_name": "Direct Share",
+  "description": "AirDrop-style P2P file sharing. Works offline on LAN and online over HTTPS.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0b1020",
+  "theme_color": "#0a84ff",
+  "icons": [
+    { "src": "/icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

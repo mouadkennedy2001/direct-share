@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Direct Share - AirDrop Style File Sharing</title>
+<meta name="description" content="Share files directly between devices over WebRTC. Works offline on LAN and online over HTTPS. No uploads, no storage.">
+<meta name="theme-color" content="#0a84ff">
+<meta name="color-scheme" content="light dark">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/icons.css">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main" data-i18n="a11y.skip">Skip to content</a>
+<header class="nav">
+  <div class="container nav-inner">
+    <a class="brand" href="#top" aria-label="Direct Share">
+      <span class="brand-mark"><span class="icon i-send" aria-hidden="true"></span></span>
+      <span data-i18n="brand">Direct Share</span>
+    </a>
+    <div class="nav-right">
+      <span class="mode-pill" id="mode-pill" title="Mode"><span class="dot" id="mode-dot"></span><span id="mode-label">Online</span></span>
+      <label class="lang-switch">
+        <span class="icon i-globe" aria-hidden="true"></span>
+        <select id="lang-select" aria-label="Language">
+          <option value="ar">العربية</option>
+          <option value="en">English</option>
+        </select>
+      </label>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero hero-airdrop" id="top">
+  <div class="container">
+    <div class="hero-center">
+      <p class="eyebrow"><span class="icon i-sparkles" aria-hidden="true"></span> <span data-i18n="hero.badge">P2P • LAN &amp; Online • End-to-End</span></p>
+      <h1 class="display" data-i18n="hero.title">Share files.<br>Like AirDrop.</h1>
+      <p class="lead" data-i18n="hero.lead">Send files directly between devices. No cloud, no upload, no limits on your network. Works offline on LAN or online over HTTPS.</p>
+    </div>
+
+    <div class="app-shell card" id="app">
+      <div class="mode-tabs" role="tablist" aria-label="Mode">
+        <button class="mode-tab active" role="tab" aria-selected="true" data-tab="nearby" id="tab-nearby"><span class="icon i-wifi" aria-hidden="true"></span> <span data-i18n="tab.nearby">Nearby</span></button>
+        <button class="mode-tab" role="tab" aria-selected="false" data-tab="link" id="tab-link"><span class="icon i-link" aria-hidden="true"></span> <span data-i18n="tab.link">Link / Online</span></button>
+      </div>
+
+      <!-- NEARBY / AIRDROP MODE -->
+      <div class="tab-panel" id="panel-nearby">
+        <div class="nearby-layout">
+          <div class="nearby-self">
+            <div class="avatar-ring">
+              <div class="avatar self-avatar" id="self-avatar"><span class="icon i-user" aria-hidden="true"></span></div>
+              <div class="pulse-ring"></div>
+              <div class="pulse-ring delay"></div>
+            </div>
+            <div class="self-name-row">
+              <input id="display-name" class="name-input" maxlength="32" placeholder="Your name" data-i18n-placeholder="nearby.namePh" />
+              <button class="btn btn-small btn-outline" id="btn-save-name"><span class="icon i-check" aria-hidden="true"></span> <span data-i18n="nearby.save">Save</span></button>
+            </div>
+            <p class="muted small" id="self-hint" data-i18n="nearby.hint">Visible to devices on the same network. Pick a file, then tap a device.</p>
+            <div class="self-actions">
+              <label class="btn btn-solid" id="btn-pick-nearby" for="file-input-nearby"><span class="icon i-upload" aria-hidden="true"></span> <span data-i18n="nearby.pick">Choose files</span></label>
+              <input type="file" id="file-input-nearby" multiple hidden>
+              <button class="btn btn-ghost" id="btn-refresh-peers"><span class="icon i-refresh" aria-hidden="true"></span> <span data-i18n="nearby.refresh">Refresh</span></button>
+            </div>
+            <div class="lan-info" id="lan-info" hidden>
+              <span class="icon i-wifi" aria-hidden="true"></span>
+              <span data-i18n="nearby.lanTip">On same Wi-Fi? Open this on the other device:</span>
+              <code id="lan-url" dir="ltr"></code>
+              <button class="btn btn-small btn-ghost" id="btn-copy-lan" type="button" aria-label="Copy"><span class="icon i-copy" aria-hidden="true"></span></button>
+            </div>
+          </div>
+
+          <div class="nearby-peers-wrap">
+            <div class="nearby-peers-head">
+              <h3 data-i18n="nearby.devices">Nearby devices</h3>
+              <span class="muted small" id="peers-count">0</span>
+            </div>
+            <div class="nearby-grid" id="nearby-grid">
+              <div class="nearby-empty" id="nearby-empty">
+                <div class="radar">
+                  <span></span><span></span><span></span>
+                  <div class="radar-core"><span class="icon i-wifi" aria-hidden="true"></span></div>
+                </div>
+                <p data-i18n="nearby.looking">Looking for nearby devices...</p>
+                <p class="muted small" data-i18n="nearby.lookingHint">Make sure the other device is on this page and on the same network.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="incoming-banner" id="incoming-banner" hidden>
+          <div class="incoming-inner">
+            <div class="avatar small-avatar"><span class="icon i-user" aria-hidden="true"></span></div>
+            <div class="incoming-text">
+              <strong id="incoming-from">Someone</strong>
+              <span data-i18n="nearby.wantsToSend">wants to send you files</span>
+            </div>
+            <div class="incoming-actions">
+              <button class="btn btn-solid btn-small" id="btn-accept-incoming"><span class="icon i-check" aria-hidden="true"></span> <span data-i18n="nearby.accept">Accept</span></button>
+              <button class="btn btn-ghost btn-small" id="btn-decline-incoming"><span class="icon i-x" aria-hidden="true"></span> <span data-i18n="nearby.decline">Decline</span></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LINK / ONLINE MODE -->
+      <div class="tab-panel" id="panel-link" hidden>
+        <div id="step-lobby">
+          <div class="lobby-grid">
+            <div class="panel panel-mist">
+              <h3><span class="icon-tile tile-solid" aria-hidden="true"><span class="icon i-plus"></span></span> <span data-i18n="create.title">Create a room</span></h3>
+              <label class="field"><span data-i18n="create.password">Room password</span> <span class="optional" data-i18n="create.optional">(optional)</span>
+                <span class="field-row has-action">
+                  <span class="icon i-key" aria-hidden="true"></span>
+                  <input type="password" id="create-password" autocomplete="new-password" data-i18n-placeholder="create.passwordPh" placeholder="Leave empty to auto-generate">
+                  <button class="input-action" type="button" id="toggle-create-pw" aria-label="Show password" aria-pressed="false"><span class="icon i-eye" aria-hidden="true"></span></button>
+                </span>
+              </label>
+              <label class="check"><input type="checkbox" id="opt-encrypt" checked> <span data-i18n="create.encrypt">Extra AES-256 encryption (E2E)</span></label>
+              <label class="check"><input type="checkbox" id="opt-burn"> <span data-i18n="create.burn">Burn after download</span></label>
+              <button class="btn btn-outline" id="btn-create"><span class="icon i-plus" aria-hidden="true"></span> <span data-i18n="create.btn">Create room</span></button>
+            </div>
+            <div class="panel panel-sky">
+              <h3><span class="icon-tile" aria-hidden="true"><span class="icon i-link"></span></span> <span data-i18n="join.title">Join a room</span></h3>
+              <label class="field"><span data-i18n="join.code">Room code</span>
+                <span class="field-row has-action">
+                  <span class="icon i-hash" aria-hidden="true"></span>
+                  <input type="text" id="join-code" dir="ltr" data-i18n-placeholder="join.codePh" placeholder="Paste room code or link" autocomplete="off" spellcheck="false">
+                  <button class="input-action" type="button" id="btn-paste" aria-label="Paste"><span class="icon i-copy" aria-hidden="true"></span></button>
+                </span>
+              </label>
+              <label class="field"><span data-i18n="join.password">Password</span> <span class="optional" data-i18n="join.optional">(if set)</span>
+                <span class="field-row has-action">
+                  <span class="icon i-lock" aria-hidden="true"></span>
+                  <input type="password" id="join-password" autocomplete="current-password">
+                  <button class="input-action" type="button" id="toggle-join-pw" aria-label="Show password" aria-pressed="false"><span class="icon i-eye" aria-hidden="true"></span></button>
+                </span>
+              </label>
+              <label class="check"><input type="checkbox" id="opt-burn-join"> <span data-i18n="join.burn">Burn after download</span></label>
+              <button class="btn btn-outline" id="btn-join"><span class="icon i-arrow-right" aria-hidden="true"></span> <span data-i18n="join.btn">Join</span></button>
+            </div>
+          </div>
+          <p class="error" id="lobby-error" role="alert"></p>
+        </div>
+
+        <div id="step-room" hidden>
+          <div class="room-head">
+            <div class="status-line">
+              <span class="status-dot" id="status-dot"></span>
+              <strong id="status-text">Waiting for peer...</strong>
+            </div>
+            <div class="room-code">
+              <code id="room-code" dir="ltr"></code>
+              <button class="btn btn-small" id="btn-copy"><span class="icon i-copy" aria-hidden="true"></span> <span data-i18n="room.copy">Copy link</span></button>
+              <button class="btn btn-small btn-ghost" id="btn-leave"><span class="icon i-leave" aria-hidden="true"></span> <span data-i18n="room.leave">Leave</span></button>
+            </div>
+          </div>
+          <p class="muted small" id="secret-row" hidden><span class="icon i-key" aria-hidden="true"></span> <span data-i18n="room.secretLabel">Share this key with the other device:</span> <code id="secret-value" dir="ltr"></code> <button class="btn btn-small btn-ghost" id="btn-copy-secret" type="button"><span class="icon i-copy" aria-hidden="true"></span> <span data-i18n="room.secretCopy">Copy key</span></button></p>
+          <p class="error" id="room-error" role="alert"></p>
+        </div>
+      </div>
+
+      <!-- TRANSFER AREA (shared) -->
+      <div class="transfer-area" id="transfer-area">
+        <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Choose files to send">
+          <div class="drop-icon"><span class="icon i-upload" aria-hidden="true"></span></div>
+          <p class="drop-title" data-i18n="drop.title">Drop files here</p>
+          <p class="muted small" data-i18n="drop.hint">or click to browse • files go directly device-to-device</p>
+          <input type="file" id="file-input" multiple hidden>
+        </div>
+        <ul class="file-list" id="file-list" aria-live="polite"></ul>
+      </div>
+    </div>
+
+    <div class="trust-strip">
+      <span><span class="icon i-shield-check" aria-hidden="true"></span> <span data-i18n="trust.e2e">End-to-end encrypted</span></span>
+      <span><span class="icon i-wifi" aria-hidden="true"></span> <span data-i18n="trust.lan">Works offline on LAN</span></span>
+      <span><span class="icon i-globe" aria-hidden="true"></span> <span data-i18n="trust.online">Online over HTTPS</span></span>
+      <span><span class="icon i-database" aria-hidden="true"></span> <span data-i18n="trust.nostore">No file storage</span></span>
+    </div>
+  </div>
+</section>
+
+<section class="section section-soft" id="how">
+  <div class="container">
+    <div class="section-head center">
+      <p class="eyebrow"><span class="icon i-info" aria-hidden="true"></span> <span data-i18n="how.eyebrow">How it works</span></p>
+      <h2 class="heading" data-i18n="how.heading">Two modes. One simple experience.</h2>
+    </div>
+    <div class="grid-2">
+      <div class="card feature-card">
+        <div class="feature-icon"><span class="icon i-wifi" aria-hidden="true"></span></div>
+        <h3 data-i18n="how.lanTitle">Offline LAN (Nearby)</h3>
+        <p class="muted" data-i18n="how.lanBody">Run the app on your network. Devices on the same Wi-Fi see each other automatically. Pick a device, drop files, accept. No internet needed.</p>
+      </div>
+      <div class="card feature-card">
+        <div class="feature-icon"><span class="icon i-globe" aria-hidden="true"></span></div>
+        <h3 data-i18n="how.onlineTitle">Online (HTTPS)</h3>
+        <p class="muted" data-i18n="how.onlineBody">Host it on HTTPS and share a secure link/room code. The server only relays signaling; your files travel directly peer-to-peer.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <div><strong data-i18n="brand">Direct Share</strong> <span class="muted">· P2P WebRTC</span></div>
+    <div class="muted small">LAN + Online · <span id="footer-ver">v2</span></div>
+  </div>
+</footer>
+
+<script src="/config.js"></script>
+<script src="/vendor/socket.io.js"></script>
+<script src="/js/i18n.js"></script>
+<script src="/js/app.js"></script>
+</body>
+</html>
